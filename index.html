@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鬼の100問コース — Grammar Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0f0e1a;--surface:#1a1830;--surface2:#231f3a;
+    --accent:#00c9a7;--accent2:#fc5c7d;--accent3:#7c5cfc;
+    --green:#2ed573;--red:#ff4757;--text:#f0eeff;--muted:#8b7eb8;
+    --border:rgba(0,201,167,0.25);
+    --oni:#ff4444;--oni2:#ff8c00;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,0.4) 0%,transparent 100%),
+      radial-gradient(1px 1px at 80% 10%,rgba(255,255,255,0.3) 0%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 50% 60%,rgba(255,255,255,0.25) 0%,transparent 100%),
+      radial-gradient(1px 1px at 10% 80%,rgba(255,255,255,0.35) 0%,transparent 100%),
+      radial-gradient(2px 2px at 75% 45%,rgba(0,201,167,0.35) 0%,transparent 100%);}
+  .app{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:1.5rem 1.25rem 3rem;min-height:100vh;display:flex;flex-direction:column;}
+  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+  .logo{font-size:13px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px;}
+
+  /* TIMER */
+  .timer-bar{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 16px;margin-bottom:1.25rem;}
+  .timer-icon{font-size:22px;}
+  .timer-display{font-size:32px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--accent);min-width:90px;}
+  .timer-display.warning{color:#f9ca24;animation:timerPulse 0.5s ease-in-out infinite;}
+  .timer-display.danger{color:var(--red);animation:timerPulse 0.3s ease-in-out infinite;}
+  @keyframes timerPulse{0%,100%{opacity:1}50%{opacity:0.5}}
+  .timer-label{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);}
+
+  .score-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem;}
+  .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;text-align:center;}
+  .stat-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:4px;}
+  .stat-value{font-size:24px;font-weight:900;}
+  .stat-value.accent{color:var(--accent);}
+  .stat-value.gold{color:#f9ca24;}
+  .stat-value.green{color:var(--green);}
+
+  .progress-wrap{margin-bottom:1.75rem;}
+  .progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;}
+  .progress-bg{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;}
+  .progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.5s cubic-bezier(.4,0,.2,1);}
+
+  .question-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:1.75rem 1.5rem;margin-bottom:1.25rem;animation:cardIn 0.35s cubic-bezier(.4,0,.2,1);}
+  @keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  .q-type{font-size:11px;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:6px;}
+  .q-type.grammar-pf{color:#00c9a7;}
+  .q-type.grammar-show-obj{color:#7c5cfc;}
+  .q-type.grammar-show-that{color:#fc5c7d;}
+  .q-type.grammar-make{color:#f9ca24;}
+  .q-text{font-size:17px;font-weight:700;line-height:1.65;color:var(--text);margin-bottom:10px;}
+  .blank{display:inline-block;border-bottom:3px solid var(--accent);min-width:120px;text-align:center;color:var(--accent);padding:0 6px;animation:pulse-blank 1.6s ease-in-out infinite;}
+  @keyframes pulse-blank{0%,100%{border-color:var(--accent)}50%{border-color:var(--accent2)}}
+  .q-hint{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:8px;padding:8px 12px;margin-top:10px;display:flex;align-items:center;gap:6px;}
+  .q-hint::before{content:'💡';font-size:14px;}
+  .grammar-tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:3px 10px;margin-top:8px;}
+  .grammar-tag.pf{background:rgba(0,201,167,0.15);color:#00c9a7;border:1px solid rgba(0,201,167,0.35);}
+  .grammar-tag.show-obj{background:rgba(124,92,252,0.15);color:#a78bfa;border:1px solid rgba(124,92,252,0.35);}
+  .grammar-tag.show-that{background:rgba(252,92,125,0.15);color:#fc5c7d;border:1px solid rgba(252,92,125,0.35);}
+  .grammar-tag.make{background:rgba(249,202,36,0.15);color:#f9ca24;border:1px solid rgba(249,202,36,0.35);}
+
+  .options{display:flex;flex-direction:column;gap:10px;margin-bottom:1.25rem;}
+  .option-btn{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 18px;text-align:left;cursor:pointer;font-size:15px;font-weight:700;color:var(--text);font-family:'Nunito',sans-serif;transition:border-color 0.15s,background 0.15s,transform 0.12s;display:flex;align-items:center;gap:14px;animation:optIn 0.3s cubic-bezier(.4,0,.2,1) both;}
+  .option-btn:nth-child(1){animation-delay:0.04s}.option-btn:nth-child(2){animation-delay:0.08s}
+  .option-btn:nth-child(3){animation-delay:0.12s}.option-btn:nth-child(4){animation-delay:0.16s}
+  @keyframes optIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+  .option-btn:hover:not(:disabled){border-color:var(--accent);background:var(--surface2);transform:translateX(4px);}
+  .option-letter{width:28px;height:28px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:var(--muted);flex-shrink:0;transition:background 0.15s,color 0.15s;}
+  .option-btn:hover:not(:disabled) .option-letter{background:var(--accent);color:#fff;}
+  .option-btn.correct{background:rgba(46,213,115,0.12);border-color:var(--green);}
+  .option-btn.correct .option-letter{background:var(--green);color:#fff;}
+  .option-btn.wrong{background:rgba(255,71,87,0.12);border-color:var(--red);}
+  .option-btn.wrong .option-letter{background:var(--red);color:#fff;}
+  .option-btn:disabled{cursor:default;}
+  .check-icon{margin-left:auto;font-size:18px;}
+
+  .feedback{border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7;animation:fbIn 0.25s ease;margin-bottom:1rem;}
+  @keyframes fbIn{from{opacity:0;transform:scale(0.97)}to{opacity:1;transform:scale(1)}}
+  .feedback.correct{background:rgba(46,213,115,0.12);border:1px solid rgba(46,213,115,0.4);}
+  .feedback.wrong{background:rgba(255,71,87,0.12);border:1px solid rgba(255,71,87,0.4);}
+  .feedback.timeout{background:rgba(249,202,36,0.12);border:1px solid rgba(249,202,36,0.4);}
+  .feedback-head{font-weight:800;font-size:15px;margin-bottom:6px;}
+  .feedback.correct .feedback-head{color:var(--green);}
+  .feedback.wrong .feedback-head,.feedback.timeout .feedback-head{color:var(--red);}
+  .feedback-full{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);font-size:13px;color:#b0a8d0;}
+
+  .points-burst{position:fixed;pointer-events:none;z-index:999;font-size:22px;font-weight:900;color:#f9ca24;animation:burstUp 0.8s ease forwards;}
+  @keyframes burstUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.3)}}
+
+  .next-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:16px;color:#fff;font-size:16px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;letter-spacing:0.04em;transition:transform 0.12s,opacity 0.12s;box-shadow:0 4px 24px rgba(0,201,167,0.35);}
+  .next-btn:hover{transform:translateY(-2px);opacity:0.92;}
+
+  .screen{animation:fadeIn 0.4s ease;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+  /* TITLE */
+  .title-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1rem;}
+  .oni-icon{width:130px;height:130px;background:radial-gradient(circle at 40% 35%,#ff6b6b,#cc0000);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;box-shadow:0 0 50px rgba(255,68,68,0.6),0 0 100px rgba(255,68,68,0.25);animation:oniPulse 2s ease-in-out infinite,bobble 3s ease-in-out infinite;}
+  @keyframes oniPulse{0%,100%{box-shadow:0 0 50px rgba(255,68,68,0.6),0 0 100px rgba(255,68,68,0.25)}50%{box-shadow:0 0 70px rgba(255,68,68,0.9),0 0 130px rgba(255,68,68,0.4)}}
+  @keyframes bobble{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .title-game{font-size:13px;font-weight:800;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;}
+  .title-main{font-size:28px;font-weight:900;line-height:1.2;}
+  .oni-badge{background:linear-gradient(135deg,#cc0000,#ff6b00);border-radius:14px;padding:14px 20px;width:100%;box-shadow:0 4px 20px rgba(204,0,0,0.4);}
+  .oni-badge-title{font-size:13px;font-weight:900;letter-spacing:0.1em;color:rgba(255,255,255,0.7);margin-bottom:4px;}
+  .oni-badge-main{font-size:22px;font-weight:900;color:#fff;}
+  .oni-badge-sub{font-size:12px;color:rgba(255,255,255,0.75);margin-top:4px;}
+  .grammar-legend{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;}
+  .legend-title{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:10px;}
+  .legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .legend-item{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;}
+  .legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+  .title-sub{font-size:13px;color:var(--muted);line-height:1.6;}
+  .section-label{font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);width:100%;text-align:left;}
+  .difficulty-row{display:flex;gap:10px;width:100%;}
+  .diff-btn{flex:1;padding:10px 8px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:all 0.15s;display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .diff-btn:hover,.diff-btn.active{border-color:var(--accent);color:var(--text);background:var(--surface2);}
+  .diff-btn .diff-icon{font-size:18px;}
+  .start-btn{width:100%;padding:18px;background:linear-gradient(135deg,#cc0000,#ff6b00);border:none;border-radius:18px;color:#fff;font-size:17px;font-weight:900;font-family:'Nunito',sans-serif;cursor:pointer;letter-spacing:0.06em;box-shadow:0 6px 30px rgba(204,0,0,0.5);transition:transform 0.12s,box-shadow 0.12s;}
+  .start-btn:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(204,0,0,0.65);}
+
+  /* RESULT */
+  .result-screen{display:flex;flex-direction:column;align-items:center;gap:1.25rem;}
+  .result-trophy{font-size:80px;line-height:1;animation:trophyIn 0.6s cubic-bezier(.34,1.56,.64,1);}
+  @keyframes trophyIn{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+  .result-grade{font-size:52px;font-weight:900;}
+  .result-msg{font-size:15px;color:var(--muted);text-align:center;line-height:1.6;white-space:pre-line;}
+  .result-stats{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.25rem;}
+  .result-stat-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:14px;}
+  .result-stat-row:last-child{border-bottom:none;}
+  .result-stat-label{color:var(--muted);}
+  .result-stat-val{font-weight:800;font-size:16px;}
+  .detail-list{width:100%;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;}
+  .detail-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:flex-start;gap:12px;font-size:13px;}
+  .detail-mark{font-size:18px;flex-shrink:0;margin-top:1px;}
+  .detail-info{flex:1;}
+  .detail-q{color:var(--muted);}
+  .detail-ans{font-weight:800;color:var(--text);margin-top:3px;}
+  .result-actions{display:flex;flex-direction:column;gap:10px;width:100%;}
+  .retry-btn{width:100%;padding:16px;background:linear-gradient(135deg,#cc0000,#ff6b00);border:none;border-radius:16px;color:#fff;font-size:16px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;box-shadow:0 4px 24px rgba(204,0,0,0.4);transition:transform 0.12s;}
+  .retry-btn:hover{transform:translateY(-2px);}
+  .home-btn{width:100%;padding:14px;background:transparent;border:1.5px solid var(--border);border-radius:16px;color:var(--muted);font-size:15px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:border-color 0.15s,color 0.15s;}
+  .home-btn:hover{border-color:var(--accent);color:var(--text);}
+  .streak-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(249,202,36,0.15);border:1px solid rgba(249,202,36,0.4);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:800;color:#f9ca24;}
+  .hidden{display:none!important;}
+  /* Grammar breakdown in results */
+  .grammar-breakdown{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.25rem;}
+  .gb-title{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:12px;}
+  .gb-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .gb-row:last-child{margin-bottom:0;}
+  .gb-label{font-size:12px;font-weight:700;min-width:130px;color:var(--text);}
+  .gb-bar-bg{flex:1;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;}
+  .gb-bar-fill{height:100%;border-radius:99px;transition:width 1s ease;}
+  .gb-pct{font-size:12px;font-weight:800;min-width:40px;text-align:right;}
+  @media(max-width:400px){.q-text{font-size:15px}.title-main{font-size:22px}}
+
+  /* Best time badge */
+  .best-time-badge{background:rgba(249,202,36,0.12);border:1px solid rgba(249,202,36,0.35);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:800;color:#f9ca24;display:inline-block;margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TITLE -->
+  <div id="titleScreen" class="screen">
+    <div class="header"><div class="logo">👹 GrammarQuest</div></div>
+    <div class="title-screen">
+      <div class="oni-icon">👹</div>
+      <div>
+        <div class="title-game">Grammar Quest — 鬼モード</div>
+        <div class="title-main">鬼の100問<br>タイムアタック！</div>
+      </div>
+      <div class="oni-badge">
+        <div class="oni-badge-title">⚔️ チャレンジ内容</div>
+        <div class="oni-badge-main">150問プールから100問ランダム出題</div>
+        <div class="oni-badge-sub">何分で全問解けるか？タイムを競え！</div>
+      </div>
+      <div class="grammar-legend">
+        <div class="legend-title">出題される文法</div>
+        <div class="legend-grid">
+          <div class="legend-item"><div class="legend-dot" style="background:#00c9a7"></div>現在完了・経験用法</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#7c5cfc"></div>show ＋ 人 ＋ 物</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#fc5c7d"></div>show ＋ 人 ＋ that節</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f9ca24"></div>make ＋ 人 ＋ 状態</div>
+        </div>
+      </div>
+      <div class="title-sub">全問クリアを目指せ！<br>間違えても次の問題に進める（記録に残る）📝</div>
+      <div class="section-label">制限時間</div>
+      <div class="difficulty-row">
+        <button class="diff-btn active" id="t20" onclick="setTimeLimit(20)"><span class="diff-icon">⏱️</span>20分</button>
+        <button class="diff-btn" id="t15" onclick="setTimeLimit(15)"><span class="diff-icon">🔥</span>15分</button>
+        <button class="diff-btn" id="t10" onclick="setTimeLimit(10)"><span class="diff-icon">👹</span>10分</button>
+        <button class="diff-btn" id="t0" onclick="setTimeLimit(0)"><span class="diff-icon">∞</span>無制限</button>
+      </div>
+      <button class="start-btn" onclick="startGame()">👹 挑戦スタート！</button>
+      <div id="bestTimeDisplay" style="font-size:13px;color:var(--muted)">ベストタイム: まだ記録なし</div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizScreen" class="screen hidden">
+    <div class="header">
+      <div class="logo">👹 GrammarQuest</div>
+      <div id="streakDisplay"></div>
+    </div>
+    <div class="timer-bar">
+      <div class="timer-icon">⏱️</div>
+      <div>
+        <div class="timer-label">経過時間 / 残り時間</div>
+        <div class="timer-display" id="timerDisplay">00:00</div>
+      </div>
+      <div style="margin-left:auto;text-align:right;">
+        <div class="timer-label">正解数</div>
+        <div style="font-size:22px;font-weight:900;color:var(--green)" id="correctCount">0</div>
+      </div>
+    </div>
+    <div class="score-strip">
+      <div class="stat-card"><div class="stat-label">問題</div><div class="stat-value accent" id="qNumVal">1/100</div></div>
+      <div class="stat-card"><div class="stat-label">連続正解</div><div class="stat-value gold" id="streakVal">0</div></div>
+      <div class="stat-card"><div class="stat-label">正解率</div><div class="stat-value green" id="rateVal">—</div></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="qNumLabel">問題 1 / 100</span><span id="streakLabel"></span></div>
+      <div class="progress-bg"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div id="questionArea"></div>
+    <div id="optionsArea" class="options"></div>
+    <div id="feedbackArea"></div>
+    <button class="next-btn hidden" id="nextBtn" onclick="nextQuestion()">次の問題へ →</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultScreen" class="screen hidden">
+    <div class="header"><div class="logo">👹 GrammarQuest</div></div>
+    <div class="result-screen">
+      <div class="result-trophy" id="resultTrophy">🏆</div>
+      <div class="result-grade" id="resultGrade">S</div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div class="result-stats" style="width:100%">
+        <div class="result-stat-row"><span class="result-stat-label">⏱️ クリアタイム</span><span class="result-stat-val" style="color:var(--accent)" id="finalTime">—</span></div>
+        <div class="result-stat-row"><span class="result-stat-label">✅ 正解数</span><span class="result-stat-val" id="finalCorrect">0 / 100</span></div>
+        <div class="result-stat-row"><span class="result-stat-label">📊 正解率</span><span class="result-stat-val" id="finalRate">0%</span></div>
+        <div class="result-stat-row"><span class="result-stat-label">🔥 最長連続正解</span><span class="result-stat-val" style="color:#f9ca24" id="finalStreak">0</span></div>
+        <div class="result-stat-row"><span class="result-stat-label">🏅 ベストタイム</span><span class="result-stat-val" id="finalBest">—</span></div>
+      </div>
+      <div class="grammar-breakdown" id="grammarBreakdown"></div>
+      <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;width:100%">問題別 結果（スクロール可）</div>
+      <div class="detail-list" id="detailList"></div>
+      <div class="result-actions" style="width:100%">
+        <button class="retry-btn" onclick="startGame()">👹 もう一度挑戦！</button>
+        <button class="home-btn" onclick="showTitle()">タイトルに戻る 🏠</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIME UP -->
+  <div id="timeupScreen" class="screen hidden">
+    <div class="header"><div class="logo">👹 GrammarQuest</div></div>
+    <div class="result-screen">
+      <div style="font-size:80px">⏰</div>
+      <div style="font-size:28px;font-weight:900;color:var(--red)">タイムアップ！</div>
+      <div style="font-size:15px;color:var(--muted);text-align:center">制限時間になりました。次回は速く解こう！</div>
+      <div class="result-stats" style="width:100%">
+        <div class="result-stat-row"><span class="result-stat-label">解いた問題数</span><span class="result-stat-val" style="color:var(--accent)" id="tuQs">0</span></div>
+        <div class="result-stat-row"><span class="result-stat-label">正解数</span><span class="result-stat-val" id="tuCorrect">0</span></div>
+        <div class="result-stat-row"><span class="result-stat-label">最長連続正解</span><span class="result-stat-val" style="color:#f9ca24" id="tuStreak">0</span></div>
+      </div>
+      <div class="result-actions" style="width:100%">
+        <button class="retry-btn" onclick="startGame()">👹 もう一度挑戦！</button>
+        <button class="home-btn" onclick="showTitle()">タイトルに戻る</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// 📝 問題データ — 150問プール
+//    grammar: 'pf'=現在完了経験 / 'show-obj'=show人物 / 'show-that'=show人that節 / 'make'=make人状態
+// ================================================================
+const ALL_QUESTIONS = [
+
+  // ===== 現在完了・経験用法 (約38問) =====
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「私は一度ニュージーランドに行ったことがある」を英語にすると？',
+   hint:'have/has + 過去分詞。経験を表す文',
+   options:['I have been to New Zealand once.','I was to New Zealand once.','I have gone to New Zealand once.','I went to New Zealand once.'],
+   answer:0,explanation:'have been to〜で「〜に行ったことがある」経験を表します。',
+   full:'I have been to New Zealand once.\n（私は一度ニュージーランドに行ったことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'She _____ sushi before.',
+   hint:'「彼女は以前に寿司を食べたことがある」',
+   options:['has eaten','ate','have eaten','is eating'],
+   answer:0,explanation:'she は3人称単数なので has + 過去分詞（eaten）です。',
+   full:'She has eaten sushi before.\n（彼女は以前に寿司を食べたことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「あなたは今までに富士山に登ったことがありますか？」を英語にすると？',
+   hint:'Have you ever + 過去分詞？',
+   options:['Have you ever climbed Mt. Fuji?','Did you ever climb Mt. Fuji?','Do you ever climb Mt. Fuji?','Have you ever been climbing Mt. Fuji?'],
+   answer:0,explanation:'経験を尋ねる疑問文は Have you ever + 過去分詞？の形です。',
+   full:'Have you ever climbed Mt. Fuji?\n（あなたは今までに富士山に登ったことがありますか？）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'I have _____ ridden a horse.',
+   hint:'「私は一度も馬に乗ったことがない」— 否定の経験',
+   options:['never','ever','always','before'],
+   answer:0,explanation:'「一度も〜ない」は have never + 過去分詞 で表します。',
+   full:'I have never ridden a horse.\n（私は一度も馬に乗ったことがない。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「彼は3回ロンドンを訪れたことがある」を英語にすると？',
+   hint:'回数を表すには three times を使う',
+   options:['He has visited London three times.','He visited London three times.','He has been visiting London three times.','He have visited London three times.'],
+   answer:0,explanation:'経験の回数を言うときも has + 過去分詞 を使います。',
+   full:'He has visited London three times.\n（彼は3回ロンドンを訪れたことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'次の中で「経験」を表す現在完了はどれ？',
+   hint:'「今までに〜したことがある」という文を選ぼう',
+   options:['I have seen that movie twice.','I have lost my keys.','She has just arrived.','He has been sick since Monday.'],
+   answer:0,explanation:'回数（twice）や ever/never を使った文が経験用法の典型です。',
+   full:'I have seen that movie twice.\n（私はその映画を2回見たことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'We have _____ been to Canada.',
+   hint:'「私たちは一度もカナダに行ったことがない」',
+   options:['never','ever','just','already'],
+   answer:0,explanation:'never は「一度も〜ない」という意味で経験の否定に使います。',
+   full:'We have never been to Canada.\n（私たちは一度もカナダに行ったことがない。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'Have you _____ tried Korean food?',
+   hint:'「あなたは今までに韓国料理を食べてみたことがありますか？」',
+   options:['ever','never','already','yet'],
+   answer:0,explanation:'経験を尋ねる疑問文では Have you ever〜？ の形にします。',
+   full:'Have you ever tried Korean food?\n（あなたは今までに韓国料理を食べてみたことがありますか？）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「彼女は今までに嘘をついたことがない」を英語にすると？',
+   hint:'has never + 過去分詞 の形',
+   options:['She has never told a lie.','She never told a lie.','She has never tell a lie.','She has not ever told a lie.'],
+   answer:0,explanation:'has never + 過去分詞（told）で「一度も〜したことがない」経験の否定です。',
+   full:'She has never told a lie.\n（彼女は今までに嘘をついたことがない。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'My brother has _____ a plane before.',
+   hint:'「私の兄は以前に飛行機に乗ったことがある」',
+   options:['ridden','rode','been riding','ride'],
+   answer:0,explanation:'have/has の後は必ず過去分詞。ride → rode → ridden です。',
+   full:'My brother has ridden a plane before.\n（私の兄は以前に飛行機に乗ったことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'_____ you ever read this book?',
+   hint:'「あなたは今までにこの本を読んだことがありますか？」',
+   options:['Have','Did','Do','Are'],
+   answer:0,explanation:'現在完了の疑問文は Have/Has + 主語 + ever + 過去分詞？ です。',
+   full:'Have you ever read this book?\n（あなたは今までにこの本を読んだことがありますか？）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「私は一度だけスカイダイビングをしたことがある」を英語にすると？',
+   hint:'once = 一度',
+   options:['I have gone skydiving once.','I went skydiving once.','I have been skydiving one time.','I have done skydiving once.'],
+   answer:0,explanation:'have gone skydiving で「スカイダイビングをしたことがある」という経験を表します。',
+   full:'I have gone skydiving once.\n（私は一度だけスカイダイビングをしたことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'This is the first time she _____ here.',
+   hint:'「彼女がここに来たのは初めてだ」',
+   options:['has come','came','comes','come'],
+   answer:0,explanation:'"This is the first time + 主語 + has + 過去分詞" の形です。',
+   full:'This is the first time she has come here.\n（彼女がここに来たのは初めてだ。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「私たちは以前にこの問題に直面したことがある」を英語にすると？',
+   hint:'have faced または have been faced with',
+   options:['We have faced this problem before.','We faced this problem before.','We have face this problem before.','We had faced this problem before.'],
+   answer:0,explanation:'have + 過去分詞（faced）で経験を表します。',
+   full:'We have faced this problem before.\n（私たちは以前にこの問題に直面したことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'Tom has never _____ pizza.',
+   hint:'「トムはピザを食べたことがない」',
+   options:['eaten','ate','eat','eats'],
+   answer:0,explanation:'has never の後は過去分詞（eaten）です。eat → ate → eaten。',
+   full:'Tom has never eaten pizza.\n（トムはピザを食べたことがない。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「彼女は今まで何回外国に行ったことがありますか？」を英語にすると？',
+   hint:'How many times have 〜 been abroad?',
+   options:['How many times has she been abroad?','How many times did she go abroad?','How many times has she gone abroad?','How often has she been abroad?'],
+   answer:0,explanation:'been abroad で「外国に行ったことがある」という経験。回数を聞くときは How many times を使います。',
+   full:'How many times has she been abroad?\n（彼女は今まで何回外国に行ったことがありますか？）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'I have _____ this song many times.',
+   hint:'「私はこの歌を何度も聞いたことがある」',
+   options:['heard','hear','listened','been hearing'],
+   answer:0,explanation:'have + 過去分詞（heard）。hear → heard → heard です。',
+   full:'I have heard this song many times.\n（私はこの歌を何度も聞いたことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「あなたは今までにプロのスポーツ選手に会ったことがありますか？」',
+   hint:'have met a professional athlete?',
+   options:['Have you ever met a professional athlete?','Did you ever meet a professional athlete?','Do you have ever met a professional athlete?','Have you ever meet a professional athlete?'],
+   answer:0,explanation:'Have you ever + 過去分詞（met）？ の形。meet の過去分詞は met です。',
+   full:'Have you ever met a professional athlete?\n（あなたは今までにプロのスポーツ選手に会ったことがありますか？）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'次の空欄に適切な語を入れよう: She has _____ to Paris twice.',
+   hint:'「彼女は2回パリに行ったことがある」',
+   options:['been','gone','went','go'],
+   answer:0,explanation:'been to〜で「〜に行ったことがある（そして戻ってきた）」という経験を表します。',
+   full:'She has been to Paris twice.\n（彼女は2回パリに行ったことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「私は生まれてから一度も外国に行ったことがない」を英語にすると？',
+   hint:'have never been abroad',
+   options:['I have never been abroad.','I never went abroad.','I have not been to abroad.','I have never go abroad.'],
+   answer:0,explanation:'have never been abroad で「一度も外国に行ったことがない」という経験の否定。',
+   full:'I have never been abroad.\n（私は生まれてから一度も外国に行ったことがない。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'My parents have _____ Hawaii several times.',
+   hint:'「私の両親はハワイに何度か行ったことがある」',
+   options:['visited','visit','been visiting','have visited'],
+   answer:0,explanation:'have + 過去分詞（visited）。経験の回数（several times）と一緒に使います。',
+   full:'My parents have visited Hawaii several times.\n（私の両親はハワイに何度か行ったことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「彼は今までに自転車で転んだことがあるか？」を英語にすると？',
+   hint:'Has he ever fallen off a bike?',
+   options:['Has he ever fallen off a bike?','Did he ever fall off a bike?','Has he ever fall off a bike?','Have he ever fallen off a bike?'],
+   answer:0,explanation:'3人称単数の疑問文は Has he ever + 過去分詞？ fall → fell → fallen。',
+   full:'Has he ever fallen off a bike?\n（彼は今までに自転車で転んだことがあるか？）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'She has _____ won a first prize in a competition.',
+   hint:'「彼女は大会で1位を取ったことがない」',
+   options:['never','ever','once','always'],
+   answer:0,explanation:'has never + 過去分詞 で「一度も〜したことがない」という経験の否定。',
+   full:'She has never won a first prize in a competition.\n（彼女は大会で1位を取ったことがない。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'「今まで食べた中で一番おいしいラーメンだ」を英語にすると？',
+   hint:'the best ramen I have ever eaten',
+   options:['This is the best ramen I have ever eaten.','This is the best ramen I ever ate.','This is the best ramen I ever eat.','This is the best ramen I had ever eaten.'],
+   answer:0,explanation:'"the + 最上級 + 名詞 + I have ever + 過去分詞" の形。',
+   full:"This is the best ramen I have ever eaten.\n（今まで食べた中で一番おいしいラーメンだ。）"},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'_____ your teacher ever lived in another country?',
+   hint:'「あなたの先生は今までに外国に住んだことがありますか？」',
+   options:['Has','Have','Did','Does'],
+   answer:0,explanation:'your teacher は3人称単数なので Has を使います。',
+   full:'Has your teacher ever lived in another country?\n（あなたの先生は今までに外国に住んだことがありますか？）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'I _____ this book before.',
+   hint:'「私は以前にこの本を読んだことがある」',
+   options:['have read','read','am reading','was reading'],
+   answer:0,explanation:'have + 過去分詞（read）で経験を表します。read の過去分詞も read（発音はレッド）。',
+   full:'I have read this book before.\n（私は以前にこの本を読んだことがある。）'},
+  {grammar:'pf',type:'現在完了・経験用法',
+   q:'Have you ever _____ a famous person?',
+   hint:'「あなたは今までに有名人に会ったことがあるか？」',
+   options:['seen','see','saw','been seeing'],
+   answer:0,explanation:'Have you ever + 過去分詞（seen）？ see → saw → seen。',
+   full:'Have you ever seen a famous person?\n（あなたは今までに有名人に会ったことがあるか？）'},
+
+  // ===== show ＋ 人 ＋ 物 (約37問) =====
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'「私に地図を見せてください」を英語にすると？',
+   hint:'show ＋ 人 ＋ 物 の語順',
+   options:['Show me the map.','Show the map me.','Show to me the map.','Me show the map.'],
+   answer:0,explanation:'show＋me（人）＋the map（物）の語順が基本です。',
+   full:'Show me the map.\n（地図を見せてください。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'「彼女に写真を見せた」を英語にすると？',
+   hint:'show ＋ 人 ＋ 物 の語順',
+   options:['I showed her a photo.','I showed a photo her.','I showed to her a photo.','I showed her to a photo.'],
+   answer:0,explanation:'showed＋her（人）＋a photo（物）の語順です。',
+   full:'I showed her a photo.\n（私は彼女に写真を見せた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'次の文の空欄に入る語は？\nMy father showed _____ how to cook.',
+   hint:'「父は私に料理の仕方を見せてくれた」',
+   options:['me','I','my','mine'],
+   answer:0,explanation:'show の後は目的格（me）が来ます。「〜に」の意味。',
+   full:'My father showed me how to cook.\n（父は私に料理の仕方を見せてくれた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'「先生は私たちに答えを見せてくれた」を英語にすると？',
+   hint:'show ＋ 人 ＋ 物 の語順',
+   options:['The teacher showed us the answer.','The teacher showed the answer us.','The teacher showed to us the answer.','The teacher showed us to the answer.'],
+   answer:0,explanation:'showed＋us（人）＋the answer（物）の語順です。',
+   full:'The teacher showed us the answer.\n（先生は私たちに答えを見せてくれた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'She showed _____ her new bag.',
+   hint:'「彼女は私に新しいバッグを見せた」',
+   options:['me','I','my','mine'],
+   answer:0,explanation:'showed＋me（人）＋her new bag（物）の語順。目的格の me を使います。',
+   full:'She showed me her new bag.\n（彼女は私に新しいバッグを見せた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'Can you show _____ the way to the station?',
+   hint:'「駅への道を私に教えてくれますか？」',
+   options:['me','I','my','to me'],
+   answer:0,explanation:'show＋me（人）＋the way（物）。show の後に to は不要です。',
+   full:'Can you show me the way to the station?\n（駅への道を教えてくれますか？）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'「彼は彼らに証拠を見せた」を英語にすると？',
+   hint:'showed ＋ 人 ＋ 物',
+   options:['He showed them the evidence.','He showed the evidence them.','He showed to them the evidence.','He showed them to the evidence.'],
+   answer:0,explanation:'showed＋them（人）＋the evidence（物）の語順です。',
+   full:'He showed them the evidence.\n（彼は彼らに証拠を見せた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'The guide showed _____ the historic building.',
+   hint:'「ガイドは私たちに歴史的な建物を見せてくれた」',
+   options:['us','we','our','ours'],
+   answer:0,explanation:'showed＋us（人）＋the historic building（物）。we の目的格は us です。',
+   full:'The guide showed us the historic building.\n（ガイドは私たちに歴史的な建物を見せてくれた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'「彼女は先生に宿題を見せた」を英語にすると？',
+   hint:'show ＋ 人 ＋ 物 の語順',
+   options:['She showed the teacher her homework.','She showed her homework the teacher.','She showed to the teacher her homework.','She showed the teacher to her homework.'],
+   answer:0,explanation:'showed＋the teacher（人）＋her homework（物）の語順です。',
+   full:'She showed the teacher her homework.\n（彼女は先生に宿題を見せた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'Please show _____ your ticket.',
+   hint:'「チケットを私に見せてください」',
+   options:['me','I','my','to me'],
+   answer:0,explanation:'show＋me（人）＋your ticket（物）。toは不要です。',
+   full:'Please show me your ticket.\n（チケットを私に見せてください。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'「コーチは選手たちに正しいフォームを見せた」を英語にすると？',
+   hint:'show ＋ 人 ＋ 物 の語順',
+   options:['The coach showed the players the correct form.','The coach showed the correct form the players.','The coach showed to the players the correct form.','The players showed the coach the correct form.'],
+   answer:0,explanation:'showed＋the players（人）＋the correct form（物）の語順です。',
+   full:'The coach showed the players the correct form.\n（コーチは選手たちに正しいフォームを見せた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'He showed his sister _____ new game.',
+   hint:'「彼は妹に新しいゲームを見せた」',
+   options:['a','the','his','an'],
+   answer:0,explanation:'showed＋his sister（人）＋a new game（物）。new game は初出なので a を使います。',
+   full:'He showed his sister a new game.\n（彼は妹に新しいゲームを見せた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'「私に書き方を教えてください」を英語にすると？\n（showを使って）',
+   hint:'show ＋ 人 ＋ how to〜 の形',
+   options:['Please show me how to write it.','Please show how to write it me.','Please show me to write it.','Please show me that you write it.'],
+   answer:0,explanation:'show＋me（人）＋how to write it（物）。how to〜が「物」の位置に来ます。',
+   full:'Please show me how to write it.\n（書き方を見せてください。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'She showed me _____ to use the new app.',
+   hint:'「彼女は私に新しいアプリの使い方を見せてくれた」',
+   options:['how','what','when','where'],
+   answer:0,explanation:'show＋me＋how to use〜で「使い方を見せる」という意味です。',
+   full:'She showed me how to use the new app.\n（彼女は私に新しいアプリの使い方を見せてくれた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'「私の母は私に料理のレシピを見せてくれた」を英語にすると？',
+   hint:'show ＋ 人 ＋ 物',
+   options:['My mother showed me the recipe.','My mother showed the recipe me.','My mother showed to me the recipe.','My mother showed me to the recipe.'],
+   answer:0,explanation:'showed＋me（人）＋the recipe（物）の語順です。',
+   full:'My mother showed me the recipe.\n（私の母は私にレシピを見せてくれた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'Can you show the students _____ to solve this?',
+   hint:'「生徒たちにこれの解き方を見せてもらえますか？」',
+   options:['how','what','that','which'],
+   answer:0,explanation:'show＋the students＋how to solve〜で「解き方を見せる」。',
+   full:'Can you show the students how to solve this?\n（生徒たちにこれの解き方を見せてもらえますか？）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'「彼女は私に新しいダンスを見せてくれた」を英語にすると？',
+   hint:'show ＋ 人 ＋ 物',
+   options:['She showed me a new dance.','She showed a new dance me.','She showed to me a new dance.','She showed me to a new dance.'],
+   answer:0,explanation:'showed＋me（人）＋a new dance（物）の語順です。',
+   full:'She showed me a new dance.\n（彼女は私に新しいダンスを見せてくれた。）'},
+  {grammar:'show-obj',type:'show ＋ 人 ＋ 物',
+   q:'The doctor showed the patient _____ to take the medicine.',
+   hint:'「医者は患者に薬の飲み方を見せた」',
+   options:['how','what','when','which'],
+   answer:0,explanation:'show＋the patient＋how to take〜で「飲み方を見せる」。',
+   full:'The doctor showed the patient how to take the medicine.\n（医者は患者に薬の飲み方を見せた。）'},
+
+  // ===== show ＋ 人 ＋ that節 (約37問) =====
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'He showed me _____ he was sorry.',
+   hint:'「彼は私に謝っているということを示した」',
+   options:['that','what','which','how'],
+   answer:0,explanation:'show＋人＋that節で「（人）に〜だということを示す」という意味です。',
+   full:'He showed me that he was sorry.\n（彼は私に申し訳なく思っていることを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'She showed us _____ she could do it.',
+   hint:'「彼女は私たちにそれができることを示した」',
+   options:['that','what','which','whose'],
+   answer:0,explanation:'show＋人＋that節。that の後に主語＋動詞が続きます。',
+   full:'She showed us that she could do it.\n（彼女は私たちにそれができることを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'「結果は私たちにその方法が正しかったことを示した」を英語にすると？',
+   hint:'show ＋ 人 ＋ that節 の形',
+   options:['The results showed us that the method was correct.','The results showed us what the method was correct.','The results showed us which the method was correct.','The results showed to us that the method was correct.'],
+   answer:0,explanation:'show＋us＋that節の形。to を入れるのは誤りです。',
+   full:'The results showed us that the method was correct.\n（結果は私たちにその方法が正しかったことを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'The data showed us _____ the product was popular.',
+   hint:'「データは私たちにその製品が人気だということを示した」',
+   options:['that','what','which','how'],
+   answer:0,explanation:'show＋us＋that節。that の後に「主語＋動詞」が来ます。',
+   full:'The data showed us that the product was popular.\n（データは私たちにその製品が人気だと示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'「彼女は私に彼女が幸せだということを示した」を英語にすると？',
+   hint:'show ＋ 人 ＋ that節',
+   options:['She showed me that she was happy.','She showed me what she was happy.','She showed me how she was happy.','She showed me that was she happy.'],
+   answer:0,explanation:'show＋me＋that節。that の後は「主語＋動詞」の語順です。',
+   full:'She showed me that she was happy.\n（彼女は私に幸せだということを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'Her actions showed everyone _____ she truly cared.',
+   hint:'「彼女の行動はみんなに彼女が本当に気にかけていることを示した」',
+   options:['that','what','how','which'],
+   answer:0,explanation:'show＋everyone＋that節。her actions が主語です。',
+   full:'Her actions showed everyone that she truly cared.\n（彼女の行動はみんなに彼女が本当に気にかけていることを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'「彼は彼らに努力が報われることを示した」を英語にすると？',
+   hint:'show ＋ 人 ＋ that節',
+   options:['He showed them that hard work pays off.','He showed them what hard work pays off.','He showed to them that hard work pays off.','He showed them hard work pays off.'],
+   answer:0,explanation:'show＋them＋that節。that は省略可能ですが、入れるのが正式です。',
+   full:'He showed them that hard work pays off.\n（彼は彼らに努力は報われることを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'The experiment showed the scientists _____ the reaction worked.',
+   hint:'「実験は科学者たちに反応がうまくいったことを示した」',
+   options:['that','what','which','whose'],
+   answer:0,explanation:'show＋the scientists（人）＋that節。科学的な発見を示すときも同じ形。',
+   full:'The experiment showed the scientists that the reaction worked.\n（実験は科学者たちに反応が機能することを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'「彼の行動は私に彼が誠実だということを示した」を英語にすると？',
+   hint:'show ＋ 人 ＋ that節',
+   options:['His actions showed me that he was sincere.','His actions showed me what he was sincere.','His actions showed to me that he was sincere.','His actions showed me that was he sincere.'],
+   answer:0,explanation:'show＋me＋that節の形。that の後は「主語（he）＋動詞（was）」の語順。',
+   full:'His actions showed me that he was sincere.\n（彼の行動は私に彼が誠実だということを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'The photo showed us _____ the place had changed.',
+   hint:'「写真は私たちにその場所が変わったことを示した」',
+   options:['that','what','how','which'],
+   answer:0,explanation:'show＋us＋that節。変化を示す文でも同じ形です。',
+   full:'The photo showed us that the place had changed.\n（写真は私たちにその場所が変わったことを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'「この調査は私たちに学生が英語が好きだということを示した」を英語にすると？',
+   hint:'show ＋ 人 ＋ that節',
+   options:['This survey showed us that students like English.','This survey showed us what students like English.','This survey showed to us that students like English.','This survey showed us that students likes English.'],
+   answer:0,explanation:'show＋us＋that節。that節内の主語 students に対して動詞は like（三単現のsなし）。',
+   full:'This survey showed us that students like English.\n（この調査は私たちに学生が英語が好きだということを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'His test score showed his parents _____ he had studied hard.',
+   hint:'「テストの点数が両親に彼が一生懸命勉強したことを示した」',
+   options:['that','what','how','which'],
+   answer:0,explanation:'show＋his parents（人）＋that節。成果を示す文でも同じ形。',
+   full:'His test score showed his parents that he had studied hard.\n（テストの点数が両親に彼が一生懸命勉強したことを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'「彼女はみんなに夢は実現できるということを示した」を英語にすると？',
+   hint:'show ＋ 人 ＋ that節',
+   options:['She showed everyone that dreams can come true.','She showed everyone what dreams can come true.','She showed to everyone that dreams can come true.','She showed everyone that dreams could comes true.'],
+   answer:0,explanation:'show＋everyone＋that節。that節内の動詞は can come（原形）。',
+   full:'She showed everyone that dreams can come true.\n（彼女はみんなに夢は実現できるということを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'The news showed us _____ the situation was serious.',
+   hint:'「ニュースは私たちにその状況が深刻だということを示した」',
+   options:['that','what','which','whose'],
+   answer:0,explanation:'show＋us＋that節。ニュース・情報が「示す」場合も同じ形です。',
+   full:'The news showed us that the situation was serious.\n（ニュースは私たちにその状況が深刻だということを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'「彼の優しさは私に彼が本当に友達だということを示した」を英語にすると？',
+   hint:'show ＋ 人 ＋ that節',
+   options:['His kindness showed me that he was a true friend.','His kindness showed me what he was a true friend.','His kindness showed to me that he was a true friend.','His kindness showed me that was he a true friend.'],
+   answer:0,explanation:'show＋me＋that節。抽象的なもの（kindness）が主語にもなれます。',
+   full:'His kindness showed me that he was a true friend.\n（彼の優しさは私に彼が本当の友達だということを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'The teacher showed us _____ this method was effective.',
+   hint:'「先生は私たちにこの方法が効果的だということを示した」',
+   options:['that','what','how','which'],
+   answer:0,explanation:'show＋us＋that節。先生が何かを証明・説明する場面でよく使われます。',
+   full:'The teacher showed us that this method was effective.\n（先生は私たちにこの方法が効果的だということを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'「彼らの研究は科学者たちにワクチンが安全だということを示した」を英語にすると？',
+   hint:'show ＋ 人 ＋ that節',
+   options:['Their research showed scientists that the vaccine was safe.','Their research showed scientists what the vaccine was safe.','Their research showed to scientists that the vaccine was safe.','Their research showed scientists that the vaccine were safe.'],
+   answer:0,explanation:'show＋scientists（人）＋that節。the vaccine は単数なので was を使います。',
+   full:'Their research showed scientists that the vaccine was safe.\n（彼らの研究は科学者たちにワクチンが安全だということを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'She showed her children _____ honesty is important.',
+   hint:'「彼女は子どもたちに誠実さが大切だということを示した」',
+   options:['that','what','which','whose'],
+   answer:0,explanation:'show＋her children（人）＋that節。価値観・考え方を示す文でも使えます。',
+   full:'She showed her children that honesty is important.\n（彼女は子どもたちに誠実さが大切だということを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'「科学は私たちに地球が太陽の周りを回っていることを示した」を英語にすると？',
+   hint:'show ＋ 人 ＋ that節',
+   options:['Science has shown us that the Earth goes around the Sun.','Science has shown us what the Earth goes around the Sun.','Science showed to us that the Earth goes around the Sun.','Science has shown us that the Earth go around the Sun.'],
+   answer:0,explanation:'show＋us＋that節。現在完了（has shown）と組み合わせることも多い表現です。',
+   full:'Science has shown us that the Earth goes around the Sun.\n（科学は私たちに地球が太陽の周りを回っていることを示した。）'},
+  {grammar:'show-that',type:'show ＋ 人 ＋ that節',
+   q:'His speech showed everyone _____ he was a great leader.',
+   hint:'「彼のスピーチはみんなに彼が偉大なリーダーだということを示した」',
+   options:['that','what','how','which'],
+   answer:0,explanation:'show＋everyone＋that節。スピーチが何かを示す場面でも同じ形。',
+   full:'His speech showed everyone that he was a great leader.\n（彼のスピーチはみんなに彼が偉大なリーダーだということを示した。）'},
+
+  // ===== make ＋ 人 ＋ 状態（形容詞） (約38問) =====
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「その音楽は私を幸せにした」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['The music made me happy.','The music made me happiness.','The music made me happily.','The music made me to be happy.'],
+   answer:0,explanation:'make＋人（me）＋形容詞（happy）の形。副詞（happily）や名詞（happiness）は使いません。',
+   full:'The music made me happy.\n（その音楽は私を幸せにした。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'The news _____ her sad.',
+   hint:'「そのニュースは彼女を悲しくさせた」',
+   options:['made','make','makes','has making'],
+   answer:0,explanation:'主語が The news（単数）で過去の文なので made を使います。',
+   full:'The news made her sad.\n（そのニュースは彼女を悲しくさせた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「その映画は私を感動させた」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['The movie made me emotional.','The movie made me emotion.','The movie made me emotionally.','The movie made me to feel emotional.'],
+   answer:0,explanation:'make＋me（人）＋emotional（形容詞）の形です。',
+   full:'The movie made me emotional.\n（その映画は私を感動させた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'The cold weather makes me _____ .',
+   hint:'「寒い天気は私を眠くさせる」',
+   options:['sleepy','sleep','sleeping','to sleep'],
+   answer:0,explanation:'make＋人＋形容詞。状態を表す形容詞 sleepy（眠い）を使います。',
+   full:'The cold weather makes me sleepy.\n（寒い天気は私を眠くさせる。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「彼女の笑顔は私を元気にしてくれる」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['Her smile makes me cheerful.','Her smile makes me cheerfully.','Her smile makes me cheer.','Her smile makes me to be cheerful.'],
+   answer:0,explanation:'make＋me（人）＋cheerful（形容詞）の形。副詞は使えません。',
+   full:'Her smile makes me cheerful.\n（彼女の笑顔は私を元気にしてくれる。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'The test results made the students _____ .',
+   hint:'「テストの結果は生徒たちを不安にさせた」',
+   options:['nervous','nervously','nerve','nervousness'],
+   answer:0,explanation:'make＋人＋形容詞。nervous（不安な・緊張した）が正解。',
+   full:'The test results made the students nervous.\n（テストの結果は生徒たちを不安にさせた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「その知らせは彼を怒らせた」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['The news made him angry.','The news made him anger.','The news made him angrily.','The news made him to be angry.'],
+   answer:0,explanation:'make＋him（人）＋angry（形容詞）の形です。',
+   full:'The news made him angry.\n（その知らせは彼を怒らせた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'This medicine will make you _____ better.',
+   hint:'「この薬はあなたを良くするだろう」',
+   options:['feel','feels','feeling','felt'],
+   answer:0,explanation:'make＋人＋動詞の原形（feel）でも使えます（SVOC構文）。',
+   full:'This medicine will make you feel better.\n（この薬はあなたを良くするだろう。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「その冗談は私たちをとても笑わせた」を英語にすると？',
+   hint:'make ＋ 人 ＋ 動詞の原形',
+   options:['The joke made us laugh a lot.','The joke made us laughing a lot.','The joke made us to laugh a lot.','The joke made us laughed a lot.'],
+   answer:0,explanation:'make＋us（人）＋laugh（動詞の原形）。make + 人 + 動詞原形も重要です。',
+   full:'The joke made us laugh a lot.\n（その冗談は私たちをとても笑わせた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'The hot summer makes me _____ .',
+   hint:'「暑い夏は私をだるくさせる」',
+   options:['tired','tiredly','tiring','to be tired'],
+   answer:0,explanation:'make＋me＋形容詞（tired）。tired は「疲れた・だるい」という状態を表す形容詞。',
+   full:'The hot summer makes me tired.\n（暑い夏は私をだるくさせる。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「彼女の言葉は彼を落ち込ませた」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['Her words made him depressed.','Her words made him depression.','Her words made him depress.','Her words made him depressedly.'],
+   answer:0,explanation:'make＋him（人）＋depressed（形容詞）。depressed は「落ち込んだ」状態。',
+   full:'Her words made him depressed.\n（彼女の言葉は彼を落ち込ませた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'The surprise party made her _____ .',
+   hint:'「サプライズパーティーは彼女を感激させた」',
+   options:['excited','excitedly','excitement','exciting'],
+   answer:0,explanation:'make＋her＋形容詞（excited）。excited は「興奮した・感激した」状態を表す形容詞。',
+   full:'The surprise party made her excited.\n（サプライズパーティーは彼女を感激させた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「その失敗は彼を強くした」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['The failure made him strong.','The failure made him strongly.','The failure made him strength.','The failure made him to be strong.'],
+   answer:0,explanation:'make＋him（人）＋strong（形容詞）の形。形容詞で状態を表します。',
+   full:'The failure made him strong.\n（その失敗は彼を強くした。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'The long speech made the audience _____ .',
+   hint:'「長いスピーチは聴衆を退屈させた」',
+   options:['bored','boredly','boring','boredness'],
+   answer:0,explanation:'make＋the audience＋bored（形容詞）。bored は「退屈した」状態を表す形容詞。',
+   full:'The long speech made the audience bored.\n（長いスピーチは聴衆を退屈させた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「あなたの成功は私たちをとても誇りに思わせる」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['Your success makes us proud.','Your success makes us proudly.','Your success makes us pride.','Your success makes us to be proud.'],
+   answer:0,explanation:'make＋us（人）＋proud（形容詞）。proud は「誇りに思っている」状態。',
+   full:'Your success makes us proud.\n（あなたの成功は私たちをとても誇りに思わせる。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'The scary movie made the children _____ .',
+   hint:'「怖い映画は子どもたちを怖がらせた」',
+   options:['scared','scarily','scary','scare'],
+   answer:0,explanation:'make＋the children＋scared（形容詞）。scared は「怖がっている」状態を表す形容詞。',
+   full:'The scary movie made the children scared.\n（怖い映画は子どもたちを怖がらせた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「その音楽は私を落ち着かせる」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['The music makes me calm.','The music makes me calmly.','The music makes me calmness.','The music makes me to be calm.'],
+   answer:0,explanation:'make＋me（人）＋calm（形容詞）。calm は「落ち着いた」状態を表す形容詞。',
+   full:'The music makes me calm.\n（その音楽は私を落ち着かせる。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'His kindness makes everyone _____ welcome.',
+   hint:'「彼の優しさはみんなを歓迎されていると感じさせる」',
+   options:['feel','feels','feeling','felt'],
+   answer:0,explanation:'make＋everyone＋動詞の原形（feel）＋形容詞（welcome）の形。',
+   full:'His kindness makes everyone feel welcome.\n（彼の優しさはみんなを歓迎されていると感じさせる。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「嬉しいニュースは私の母を幸せにした」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['The good news made my mother happy.','The good news made my mother happiness.','The good news made my mother happily.','The good news made my mother to be happy.'],
+   answer:0,explanation:'made＋my mother（人）＋happy（形容詞）の形。',
+   full:'The good news made my mother happy.\n（嬉しいニュースは私の母を幸せにした。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'Playing sports makes me _____ .',
+   hint:'「スポーツをすることは私を健康にする」',
+   options:['healthy','health','healthily','healthful'],
+   answer:0,explanation:'make＋me＋healthy（形容詞）。状態を表す形容詞を使います。',
+   full:'Playing sports makes me healthy.\n（スポーツをすることは私を健康にする。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'「その問題は学生を混乱させた」を英語にすると？',
+   hint:'make ＋ 人 ＋ 形容詞',
+   options:['The problem made the students confused.','The problem made the students confusion.','The problem made the students confusedly.','The problem made the students to be confused.'],
+   answer:0,explanation:'made＋the students＋confused（形容詞）。confused は「混乱した」状態。',
+   full:'The problem made the students confused.\n（その問題は学生を混乱させた。）'},
+  {grammar:'make',type:'make ＋ 人 ＋ 状態',
+   q:'The unexpected gift made her _____ .',
+   hint:'「思いがけないプレゼントは彼女を感激させた」',
+   options:['moved','movingly','moving','movement'],
+   answer:0,explanation:'make＋her＋moved（形容詞）。moved は「感動した・感激した」状態を表す形容詞。',
+   full:'The unexpected gift made her moved.\n（思いがけないプレゼントは彼女を感激させた。）'},
+];
+
+// ================================================================
+// ゲームロジック
+// ================================================================
+const TOTAL_QUESTIONS = 100;
+const LABELS = ['A','B','C','D'];
+
+let questions = [];
+let current = 0;
+let results = [];
+let grammarResults = {pf:[],    'show-obj':[], 'show-that':[], make:[]};
+let streak = 0, maxStreak = 0;
+let answered = false;
+let timerInterval = null;
+let elapsedSeconds = 0;
+let timeLimitSeconds = 20 * 60; // default 20 min
+let gameStartTime = null;
+
+const GRAMMAR_COLORS = {
+  pf:       { bg:'rgba(0,201,167,0.15)', border:'rgba(0,201,167,0.5)', hex:'#00c9a7', label:'現在完了・経験用法' },
+  'show-obj':{ bg:'rgba(124,92,252,0.15)', border:'rgba(124,92,252,0.5)', hex:'#7c5cfc', label:'show＋人＋物' },
+  'show-that':{ bg:'rgba(252,92,125,0.15)', border:'rgba(252,92,125,0.5)', hex:'#fc5c7d', label:'show＋人＋that節' },
+  make:     { bg:'rgba(249,202,36,0.15)', border:'rgba(249,202,36,0.5)', hex:'#f9ca24', label:'make＋人＋状態' },
+};
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+
+function show(id){
+  ['titleScreen','quizScreen','resultScreen','timeupScreen'].forEach(s=>{
+    document.getElementById(s).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function setTimeLimit(min){
+  timeLimitSeconds = min === 0 ? 0 : min * 60;
+  ['t20','t15','t10','t0'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById('t'+min).classList.add('active');
+}
+
+function getBest(){ return parseInt(localStorage.getItem('oni100_best') || '0'); }
+function setBest(v){ localStorage.setItem('oni100_best', v); }
+
+function updateBestDisplay(){
+  const best = getBest();
+  const el = document.getElementById('bestTimeDisplay');
+  if(best > 0){
+    const m = Math.floor(best/60), s = best%60;
+    el.innerHTML = `🏅 ベストタイム: <span class="best-time-badge">${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</span>`;
+  } else {
+    el.textContent = 'ベストタイム: まだ記録なし';
+  }
+}
+
+function showTitle(){
+  clearInterval(timerInterval);
+  updateBestDisplay();
+  show('titleScreen');
+}
+
+function startGame(){
+  clearInterval(timerInterval);
+  questions = shuffle(ALL_QUESTIONS).slice(0, TOTAL_QUESTIONS);
+  current = 0; results = []; streak = 0; maxStreak = 0;
+  grammarResults = {pf:[], 'show-obj':[], 'show-that':[], make:[]};
+  elapsedSeconds = 0;
+  gameStartTime = Date.now();
+
+  show('quizScreen');
+  startTimer();
+  renderQuestion();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    elapsedSeconds++;
+    updateTimerDisplay();
+    if(timeLimitSeconds > 0 && elapsedSeconds >= timeLimitSeconds){
+      clearInterval(timerInterval);
+      showTimeUp();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const el = document.getElementById('timerDisplay');
+  if(timeLimitSeconds > 0){
+    const remaining = timeLimitSeconds - elapsedSeconds;
+    const m = Math.floor(remaining/60), s = remaining%60;
+    el.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    el.className = 'timer-display' + (remaining<=60?'danger':remaining<=180?' warning':'');
+  } else {
+    const m = Math.floor(elapsedSeconds/60), s = elapsedSeconds%60;
+    el.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    el.className = 'timer-display';
+  }
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  answered = false;
+
+  const g = q.grammar;
+  const colorClass = g === 'pf' ? 'grammar-pf' : g === 'show-obj' ? 'grammar-show-obj' : g === 'show-that' ? 'grammar-show-that' : 'grammar-make';
+  const tagClass = g === 'pf' ? 'pf' : g === 'show-obj' ? 'show-obj' : g === 'show-that' ? 'show-that' : 'make';
+
+  document.getElementById('qNumVal').textContent = `${current+1}/100`;
+  document.getElementById('qNumLabel').textContent = `問題 ${current+1} / ${TOTAL_QUESTIONS}`;
+  document.getElementById('progressFill').style.width = `${(current/TOTAL_QUESTIONS)*100}%`;
+
+  document.getElementById('questionArea').innerHTML = `
+    <div class="question-card">
+      <div class="q-type ${colorClass}">${q.type}</div>
+      <div class="q-text">${q.q.replace('_____','<span class="blank">　　　　</span>').replace(/\n/g,'<br>')}</div>
+      <div class="q-hint">${q.hint.replace(/\n/g,'<br>')}</div>
+      <div class="grammar-tag ${tagClass}">${GRAMMAR_COLORS[g].label}</div>
+    </div>`;
+
+  const oa = document.getElementById('optionsArea');
+  oa.innerHTML = '';
+  const indices = shuffle([0,1,2,3]);
+  indices.forEach((origIdx, pos)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${LABELS[pos]}</span>${q.options[origIdx]}<span class="check-icon"></span>`;
+    btn.onclick = ()=>selectAnswer(origIdx, btn, q, indices);
+    oa.appendChild(btn);
+  });
+
+  document.getElementById('feedbackArea').innerHTML = '';
+  document.getElementById('nextBtn').classList.add('hidden');
+  document.getElementById('streakLabel').innerHTML = '';
+}
+
+function selectAnswer(origIdx, clickedBtn, q, indices){
+  if(answered) return;
+  answered = true;
+  const correct = origIdx === q.answer;
+
+  document.querySelectorAll('.option-btn').forEach((b,pos)=>{
+    b.disabled = true;
+    if(indices[pos] === q.answer){ b.classList.add('correct'); b.querySelector('.check-icon').textContent='✓'; }
+  });
+  if(!correct){ clickedBtn.classList.add('wrong'); clickedBtn.querySelector('.check-icon').textContent='✗'; }
+
+  if(correct){
+    const bonus = streak>=2 ? Math.min(streak*5,30) : 0;
+    streak++; maxStreak = Math.max(maxStreak, streak);
+    results.push(true);
+    grammarResults[q.grammar].push(true);
+    document.getElementById('correctCount').textContent = results.filter(Boolean).length;
+    showBurst(correct);
+    if(streak>=3) document.getElementById('streakLabel').innerHTML=`<span class="streak-badge">🔥 ${streak}連続！</span>`;
+    const rateEl = document.getElementById('rateVal');
+    const rate = Math.round(results.filter(Boolean).length / results.length * 100);
+    rateEl.textContent = rate+'%';
+    document.getElementById('streakVal').textContent = streak;
+  } else {
+    streak = 0;
+    results.push(false);
+    grammarResults[q.grammar].push(false);
+    document.getElementById('streakVal').textContent = '0';
+    const rate = Math.round(results.filter(Boolean).length / results.length * 100);
+    document.getElementById('rateVal').textContent = rate+'%';
+  }
+
+  document.getElementById('feedbackArea').innerHTML = `
+    <div class="feedback ${correct?'correct':'wrong'}">
+      <div class="feedback-head">${correct?'🎉 正解！':'😢 不正解…'}</div>
+      <div>${q.explanation}</div>
+      <div class="feedback-full">📌 ${q.full.replace(/\n/g,'<br>')}</div>
+    </div>`;
+
+  const nb = document.getElementById('nextBtn');
+  nb.classList.remove('hidden');
+  nb.textContent = current+1 >= TOTAL_QUESTIONS ? '結果を見る 🏆' : '次の問題へ →';
+}
+
+function showBurst(correct){
+  if(!correct) return;
+  const el = document.createElement('div');
+  el.className = 'points-burst';
+  el.textContent = streak>=3 ? '🔥+1' : '✓';
+  el.style.left = (Math.random()*40+30)+'%';
+  el.style.top = '40%';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 800);
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= TOTAL_QUESTIONS) showResult();
+  else renderQuestion();
+}
+
+function showTimeUp(){
+  clearInterval(timerInterval);
+  document.getElementById('tuQs').textContent = current;
+  document.getElementById('tuCorrect').textContent = results.filter(Boolean).length;
+  document.getElementById('tuStreak').textContent = maxStreak;
+  show('timeupScreen');
+}
+
+function showResult(){
+  clearInterval(timerInterval);
+
+  const totalCorrect = results.filter(Boolean).length;
+  const pct = totalCorrect / TOTAL_QUESTIONS;
+  const m = Math.floor(elapsedSeconds/60), s = elapsedSeconds%60;
+  const timeStr = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+
+  let grade, trophy, msg;
+  if(pct===1)      { grade='S'; trophy='🏆'; msg='完璧！全問正解！\n全文法をマスターした鬼退治達成！！'; }
+  else if(pct>=0.9){ grade='A+'; trophy='🥇'; msg='素晴らしい！90問以上正解！\nあと少しで完璧だ！'; }
+  else if(pct>=0.8){ grade='A'; trophy='🥇'; msg='よくできました！\nもう少しで鬼退治達成！'; }
+  else if(pct>=0.7){ grade='B'; trophy='🥈'; msg='まずまずです！\n苦手な文法を復習しよう！'; }
+  else if(pct>=0.6){ grade='C'; trophy='🥉'; msg='もう一息！\n解説を読んで再チャレンジ！'; }
+  else             { grade='D'; trophy='💪'; msg='もっと練習が必要だ！\n文法を復習してもう一度！'; }
+
+  const colors={S:'#f9ca24','A+':'#f9ca24',A:'#2ed573',B:'#7c5cfc',C:'#fc5c7d',D:'#ff4757'};
+
+  // Update best time
+  const prevBest = getBest();
+  if(prevBest === 0 || elapsedSeconds < prevBest){
+    setBest(elapsedSeconds);
+  }
+  const currentBest = getBest();
+  const bm = Math.floor(currentBest/60), bs = currentBest%60;
+  const bestStr = String(bm).padStart(2,'0')+':'+String(bs).padStart(2,'0');
+
+  document.getElementById('resultTrophy').textContent = trophy;
+  document.getElementById('resultGrade').textContent = grade;
+  document.getElementById('resultGrade').style.color = colors[grade];
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('finalTime').textContent = timeStr;
+  document.getElementById('finalCorrect').textContent = totalCorrect+' / '+TOTAL_QUESTIONS;
+  document.getElementById('finalRate').textContent = Math.round(pct*100)+'%';
+  document.getElementById('finalStreak').textContent = maxStreak;
+  document.getElementById('finalBest').textContent = (elapsedSeconds <= prevBest || prevBest===0) ? '🎉 更新！'+bestStr : bestStr;
+
+  // Grammar breakdown
+  const gb = document.getElementById('grammarBreakdown');
+  gb.innerHTML = '<div class="gb-title">📊 文法別 正解率</div>';
+  Object.entries(grammarResults).forEach(([key, arr])=>{
+    if(arr.length===0) return;
+    const c = arr.filter(Boolean).length;
+    const p = Math.round(c/arr.length*100);
+    const color = GRAMMAR_COLORS[key].hex;
+    gb.innerHTML += `
+      <div class="gb-row">
+        <div class="gb-label">${GRAMMAR_COLORS[key].label}</div>
+        <div class="gb-bar-bg"><div class="gb-bar-fill" style="width:${p}%;background:${color}"></div></div>
+        <div class="gb-pct" style="color:${color}">${p}%</div>
+      </div>`;
+  });
+
+  // Detail list
+  const dl = document.getElementById('detailList');
+  dl.innerHTML = '';
+  questions.forEach((q,i)=>{
+    const ok = results[i];
+    const color = GRAMMAR_COLORS[q.grammar].hex;
+    const item = document.createElement('div');
+    item.className = 'detail-item';
+    item.innerHTML = `<span class="detail-mark">${ok?'✅':'❌'}</span><div class="detail-info"><div class="detail-q" style="border-left:3px solid ${color};padding-left:6px">Q${i+1}: ${q.q.replace('_____','…').split('\n')[0]}</div><div class="detail-ans">✔ ${q.options[q.answer]}</div></div>`;
+    dl.appendChild(item);
+  });
+
+  show('resultScreen');
+}
+
+// init
+showTitle();
+</script>
+</body>
+</html>
